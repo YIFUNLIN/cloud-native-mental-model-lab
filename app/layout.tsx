@@ -7,6 +7,7 @@ const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://cloud-native-mental-model-lab.drose01rrr.chatgpt.site'),
   title: 'Cloud Native Mental Model Lab',
   description: 'See, predict, and understand how Kubernetes systems actually work.',
   openGraph: {
