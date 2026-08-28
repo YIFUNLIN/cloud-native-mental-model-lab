@@ -8,6 +8,7 @@ import { SchedulerPuzzle } from './SchedulerPuzzle';
 import { SelfHealingSimulator } from './SelfHealingSimulator';
 import { ServiceRoutingSimulator } from './ServiceRoutingSimulator';
 import { TaintTolerationSimulator } from './TaintTolerationSimulator';
+import { AffinityPlacementSimulator, ClusterDnsSimulator, ClusterUpgradeSimulator, ControlPlaneDiagnosisSimulator, EtcdRecoverySimulator, JobControllerSimulator, NetworkPolicySimulator, RbacAuthorizerSimulator, ResourceBudgetSimulator } from './CkaOperationsSimulators';
 import type { InteractionComponentProps } from './types';
 
 const FallbackLessonSimulation = ({ lesson, onComplete }: InteractionComponentProps) => <StateSimulation lesson={lesson} explored={[]} onComplete={onComplete} />;
@@ -24,5 +25,14 @@ export const interactionRegistry: Record<InteractionId, ComponentType<Interactio
   'label-selector': LabelSelectorSimulator,
   'cicd-pipeline': CICDPipelineSimulator,
   'load-balancer': LoadBalancerSimulator,
+  'resource-budget': ResourceBudgetSimulator,
+  'affinity-placement': AffinityPlacementSimulator,
+  'network-policy': NetworkPolicySimulator,
+  'rbac-authorizer': RbacAuthorizerSimulator,
+  'cluster-dns': ClusterDnsSimulator,
+  'job-controller': JobControllerSimulator,
+  'control-plane-diagnosis': ControlPlaneDiagnosisSimulator,
+  'etcd-recovery': EtcdRecoverySimulator,
+  'cluster-upgrade': ClusterUpgradeSimulator,
   'lesson-simulation': FallbackLessonSimulation,
 };

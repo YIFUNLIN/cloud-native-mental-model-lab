@@ -29,7 +29,7 @@ describe('progress events', () => {
 
 describe('lesson definitions', () => {
   it('ships an expanded academy with block-driven interactive lessons', () => {
-    expect(lessons.length).toBeGreaterThanOrEqual(16);
+    expect(lessons.length).toBeGreaterThanOrEqual(25);
     for (const lesson of lessons) {
       expect(lesson.nodes.length).toBeGreaterThan(2);
       expect(lesson.questions.filter((question) => question.kind === 'prediction')).toHaveLength(1);

@@ -7,6 +7,7 @@ import { SelfHealingSimulator } from '../components/interactions/SelfHealingSimu
 import { ServiceRoutingSimulator } from '../components/interactions/ServiceRoutingSimulator';
 import { TaintTolerationSimulator } from '../components/interactions/TaintTolerationSimulator';
 import { interactionRegistry } from '../components/interactions/registry';
+import { ClusterDnsSimulator, ClusterUpgradeSimulator, ControlPlaneDiagnosisSimulator, EtcdRecoverySimulator, NetworkPolicySimulator, RbacAuthorizerSimulator, ResourceBudgetSimulator } from '../components/interactions/CkaOperationsSimulators';
 import { lessons } from '../content/lessons';
 
 const lesson = lessons[0];
@@ -15,7 +16,74 @@ afterEach(() => vi.useRealTimers());
 
 describe('interaction registry', () => {
   it('registers every reusable simulator ID', () => {
-    expect(Object.keys(interactionRegistry)).toEqual(expect.arrayContaining(['pod-lifecycle', 'deployment-scaling', 'self-healing', 'service-routing', 'scheduler-puzzle', 'taint-toleration', 'rolling-update', 'probe-simulator', 'label-selector', 'cicd-pipeline', 'load-balancer']));
+    expect(Object.keys(interactionRegistry)).toEqual(expect.arrayContaining(['pod-lifecycle', 'deployment-scaling', 'self-healing', 'service-routing', 'scheduler-puzzle', 'taint-toleration', 'rolling-update', 'probe-simulator', 'label-selector', 'cicd-pipeline', 'load-balancer', 'resource-budget', 'affinity-placement', 'network-policy', 'rbac-authorizer', 'cluster-dns', 'job-controller', 'control-plane-diagnosis', 'etcd-recovery', 'cluster-upgrade']));
+  });
+});
+
+describe('CKA operations simulators', () => {
+  it('teaches that scheduling capacity follows requests, not limits', () => {
+    const onComplete = vi.fn();
+    render(<ResourceBudgetSimulator lesson={lesson} onComplete={onComplete} />);
+    fireEvent.click(screen.getByRole('button', { name: /Raise limit/i }));
+    expect(screen.getByText('Still Pending')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Lower request/i }));
+    expect(screen.getByText('Scheduled', { selector: '.cka-feedback strong' })).toBeInTheDocument();
+    expect(onComplete).toHaveBeenCalled();
+  });
+
+  it('builds a default-deny policy and restores one explicit path', () => {
+    const onComplete = vi.fn();
+    render(<NetworkPolicySimulator lesson={lesson} onComplete={onComplete} />);
+    fireEvent.click(screen.getByRole('button', { name: /Apply default deny/i }));
+    expect(screen.getAllByText('BLOCKED')).toHaveLength(3);
+    fireEvent.click(screen.getByRole('button', { name: /Allow frontend/i }));
+    expect(screen.getByText('Least-privilege path restored')).toBeInTheDocument();
+    expect(onComplete).toHaveBeenCalled();
+  });
+
+  it('evaluates RBAC as exact subject-action-scope questions', () => {
+    const onComplete = vi.fn();
+    render(<RbacAuthorizerSimulator lesson={lesson} onComplete={onComplete} />);
+    fireEvent.click(screen.getByRole('button', { name: /dev-sa: get pods/i }));
+    fireEvent.click(screen.getByRole('button', { name: /dev-sa: delete secrets/i }));
+    expect(screen.getByText('Authorization denied')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /ops-sa: get nodes/i }));
+    expect(onComplete).toHaveBeenCalled();
+  });
+
+  it('separates Service DNS resolution from ready endpoints', () => {
+    const onComplete = vi.fn();
+    render(<ClusterDnsSimulator lesson={lesson} onComplete={onComplete} />);
+    fireEvent.click(screen.getByRole('button', { name: 'api.backend' }));
+    fireEvent.click(screen.getByRole('button', { name: /Delete API Pods/i }));
+    expect(screen.getByText(/no ready endpoints/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Query & connect/i }));
+    expect(onComplete).toHaveBeenCalled();
+  });
+
+  it('compares all three control-plane failure boundaries', () => {
+    const onComplete = vi.fn();
+    render(<ControlPlaneDiagnosisSimulator lesson={lesson} onComplete={onComplete} />);
+    fireEvent.click(screen.getByRole('button', { name: /Stop API server/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Stop etcd/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Stop kubelet/i }));
+    expect(screen.getByText(/Evidence collected: 3\/3/i)).toBeInTheDocument();
+    expect(onComplete).toHaveBeenCalled();
+  });
+
+  it('enforces ordered etcd recovery and cluster upgrade runbooks', () => {
+    const recoveryComplete = vi.fn();
+    const { unmount } = render(<EtcdRecoverySimulator lesson={lesson} onComplete={recoveryComplete} />);
+    fireEvent.click(screen.getByRole('button', { name: /Restore new data dir/i }));
+    expect(screen.getByText('Order blocked')).toBeInTheDocument();
+    for (const name of ['Verify snapshot', 'Stop API writes', 'Restore new data dir', 'Point etcd manifest', 'Validate cluster state']) fireEvent.click(screen.getByRole('button', { name: new RegExp(name, 'i') }));
+    expect(recoveryComplete).toHaveBeenCalled();
+    unmount();
+    const upgradeComplete = vi.fn();
+    render(<ClusterUpgradeSimulator lesson={lesson} onComplete={upgradeComplete} />);
+    for (const name of ['Preflight', 'Control plane', 'Drain worker', 'Node binaries', 'Uncordon & verify']) fireEvent.click(screen.getByRole('button', { name: new RegExp(name, 'i') }));
+    expect(screen.getByText('Upgrade verified')).toBeInTheDocument();
+    expect(upgradeComplete).toHaveBeenCalled();
   });
 });
 

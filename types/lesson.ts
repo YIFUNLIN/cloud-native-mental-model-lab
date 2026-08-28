@@ -13,6 +13,15 @@ export type InteractionId =
   | 'label-selector'
   | 'cicd-pipeline'
   | 'load-balancer'
+  | 'resource-budget'
+  | 'affinity-placement'
+  | 'network-policy'
+  | 'rbac-authorizer'
+  | 'cluster-dns'
+  | 'job-controller'
+  | 'control-plane-diagnosis'
+  | 'etcd-recovery'
+  | 'cluster-upgrade'
   | 'lesson-simulation';
 export type NodeStatus = 'healthy' | 'pending' | 'failed' | 'creating' | 'selected';
 

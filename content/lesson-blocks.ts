@@ -12,6 +12,15 @@ const interactionByLesson: Record<string, InteractionId> = {
   'label-selector-game': 'label-selector',
   'cicd-pipeline': 'cicd-pipeline',
   'load-balancer-design': 'load-balancer',
+  'resource-requests-limits': 'resource-budget',
+  'affinity-placement': 'affinity-placement',
+  'network-policy': 'network-policy',
+  'rbac-authorization': 'rbac-authorizer',
+  'cluster-dns': 'cluster-dns',
+  'jobs-cronjobs': 'job-controller',
+  'control-plane-troubleshooting': 'control-plane-diagnosis',
+  'etcd-backup-restore': 'etcd-recovery',
+  'cluster-upgrade': 'cluster-upgrade',
 };
 
 export function interactionForLesson(lessonId: string): InteractionId {
