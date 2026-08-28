@@ -29,7 +29,7 @@ export default function DashboardPreview() {
         </nav>
         <div className="sidebar-bottom">
           <div className="streak-card">
-            <span className="streak-label">CURRENT PATH</span><strong>Kubernetes<br />Fundamentals</strong>
+            <span className="streak-label">INTERACTIVE ACADEMY</span><strong>Cloud Native<br />Learning Tracks</strong>
             <span className="mini-progress"><i style={{ width: `${overall}%` }} /></span><small>{completedCount} of {lessons.length} concepts complete</small>
           </div>
           <button className="settings-button" type="button" disabled><span>⚙</span>Settings</button>
@@ -63,9 +63,9 @@ export default function DashboardPreview() {
 
         <section className="dashboard-grid" id="path">
           <div className="panel learning-path-panel">
-            <div className="panel-heading"><div><span className="section-kicker">YOUR LEARNING PATH</span><h3>Kubernetes Fundamentals</h3></div><Link href="/learn">View full path →</Link></div>
+            <div className="panel-heading"><div><span className="section-kicker">YOUR LEARNING PATH</span><h3>Interactive Cloud Native Academy</h3></div><Link href="/learn">View all open units →</Link></div>
             <div className="path-list">
-              {lessons.map((lesson) => { const item = progress.lessons[lesson.id]; const mastery = calculateMastery(lesson, item); return <div className={`path-row ${lesson.id === continueLesson.id ? 'current' : ''}`} key={lesson.id}><span className="path-number">{String(lesson.order).padStart(2, '0')}</span><span className="path-line"><i /></span><div><strong>{lesson.title}</strong><small>{lesson.shortTitle}</small></div><span className={`path-status ${item?.completed ? '' : 'locked'}`}>{item?.completed ? 'DONE' : mastery ? `${mastery}%` : lesson.id === continueLesson.id ? 'READY' : 'NEXT'}</span></div>; })}
+              {lessons.map((lesson) => { const item = progress.lessons[lesson.id]; const mastery = calculateMastery(lesson, item); return <Link className={`path-row ${lesson.id === continueLesson.id ? 'current' : ''}`} href={`/learn/${lesson.slug}`} key={lesson.id}><span className="path-number">{String(lesson.order).padStart(2, '0')}</span><span className="path-line"><i /></span><div><strong>{lesson.title}</strong><small>{lesson.shortTitle}</small></div><span className="path-status">{item?.completed ? 'DONE' : mastery ? `${mastery}%` : lesson.id === continueLesson.id ? 'READY' : 'OPEN'}</span></Link>; })}
             </div>
           </div>
           <aside className="panel focus-panel">

@@ -8,8 +8,12 @@ import { observabilitySignalsLesson } from './observability-signals';
 import { persistentStorageLesson } from './persistent-storage';
 import { schedulerLesson } from './scheduler';
 import { serviceDiscoveryLesson } from './service-discovery';
+import { trackForLesson } from '../tracks';
+import { coreLessonDetails } from '../core-lesson-details';
+import { createLessonBlocks } from '../lesson-blocks';
+import { interactiveAcademyLessons } from './interactive-academy-lessons';
 
-export const lessons = [
+const coreLessons = [
   containerPodNodeLesson,
   deploymentReplicaSetPodLesson,
   desiredStateLesson,
@@ -21,4 +25,9 @@ export const lessons = [
   gitOpsArgoCdLesson,
   observabilitySignalsLesson,
 ];
+
+export const lessons = [...coreLessons, ...interactiveAcademyLessons].sort((a, b) => a.order - b.order).map((lesson) => {
+  const enriched = { ...lesson, track: lesson.track ?? trackForLesson(lesson.id), detail: lesson.detail ?? coreLessonDetails[lesson.id] };
+  return { ...enriched, blocks: lesson.blocks ?? createLessonBlocks(enriched) };
+});
 export const lessonBySlug = Object.fromEntries(lessons.map((lesson) => [lesson.slug, lesson]));

@@ -26,4 +26,4 @@ npm test
 npm run build
 ```
 
-這套網站先建立 10 個核心 Cloud Native mental models。CKA 是實作型考試，完成網站後仍應搭配計時的真實 Cluster 練習；需補強的項目已列在 **Progress → Hands-on bridge**。
+這套網站目前包含 16 個互動單元、11 種可重用模擬器、Deep Dive、Incident Lab 與 CKA 實作任務。所有單元都可直接開啟，先修課只作為建議。CKA 是實作型考試，完成網站後仍應搭配計時的真實 Cluster 練習；需補強的項目已列在 **Progress → Hands-on bridge**。

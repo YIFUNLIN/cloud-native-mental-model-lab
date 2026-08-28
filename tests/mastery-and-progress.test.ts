@@ -28,25 +28,30 @@ describe('progress events', () => {
 });
 
 describe('lesson definitions', () => {
-  it('ships the ten PRD lessons with reusable interaction data', () => {
-    expect(lessons).toHaveLength(10);
+  it('ships an expanded academy with block-driven interactive lessons', () => {
+    expect(lessons.length).toBeGreaterThanOrEqual(16);
     for (const lesson of lessons) {
       expect(lesson.nodes.length).toBeGreaterThan(2);
       expect(lesson.questions.filter((question) => question.kind === 'prediction')).toHaveLength(1);
       expect(lesson.questions.filter((question) => question.kind === 'knowledge').length).toBeGreaterThanOrEqual(2);
       expect(lesson.simulation.type).toBeTruthy();
       expect(lesson.sources?.length).toBeGreaterThan(0);
-      expect(lesson.ckaDomains?.length).toBeGreaterThan(0);
+      if (lesson.track !== 'devops') expect(lesson.ckaDomains?.length).toBeGreaterThan(0);
       expect(lesson.keyTakeaway.length).toBeLessThan(220);
+      expect(lesson.blocks?.some((block) => block.type === 'interactive')).toBe(true);
+      expect(lesson.blocks?.some((block) => block.type === 'prediction')).toBe(true);
+      expect(lesson.detail?.deepDives.length).toBeGreaterThanOrEqual(3);
+      expect(lesson.detail?.commands.length).toBeGreaterThanOrEqual(3);
+      expect(lesson.detail?.practiceTasks.length).toBeGreaterThanOrEqual(2);
     }
   });
 
-  it('forms one valid prerequisite and next-lesson chain', () => {
+  it('keeps every recommended prerequisite and next lesson valid without requiring a linear lock', () => {
     const ids = new Set(lessons.map((lesson) => lesson.id));
     for (const lesson of lessons) {
       expect(lesson.prerequisites.every((id) => ids.has(id))).toBe(true);
       expect(lesson.nextLessons.every((id) => ids.has(id))).toBe(true);
     }
-    expect(lessons.slice(1).every((lesson, index) => lesson.prerequisites.includes(lessons[index].id))).toBe(true);
+    expect(new Set(lessons.map((lesson) => lesson.track)).size).toBeGreaterThan(3);
   });
 });

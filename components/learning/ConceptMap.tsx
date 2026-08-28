@@ -2,18 +2,13 @@
 
 import Link from 'next/link';
 import { lessons } from '../../content/lessons';
+import { learningTracks } from '../../content/tracks';
 import { calculateMastery } from '../../engine/mastery/calculate-mastery';
 import { useProgress } from '../../store/progress-context';
 
-const groups = [
-  { label: 'Foundation', ids: ['container-pod-node', 'deployment-replicaset-pod', 'desired-state-reconciliation', 'scheduler'] },
-  { label: 'Traffic', ids: ['service-discovery', 'ingress-routing'] },
-  { label: 'Runtime data', ids: ['configuration-injection', 'persistent-storage'] },
-  { label: 'Operations', ids: ['gitops-argocd', 'observability-signals'] },
-];
-
 export function ConceptMap() {
   const { progress } = useProgress();
+  const groups = learningTracks.map((track) => ({ label: track.title, ids: lessons.filter((lesson) => lesson.track === track.id).map((lesson) => lesson.id) })).filter((group) => group.ids.length);
   return <div className="concept-page">
     <header className="path-page-header"><span className="breadcrumb">CONCEPT MAP / SYSTEM RELATIONSHIPS</span><div><h1>See where every idea connects.</h1></div><p>This is a knowledge graph, not a menu. Follow the arrows to see which mental model supports the next one.</p></header>
     <div className="concept-legend"><span><i className="mastered" /> completed</span><span><i className="active" /> in progress</span><span><i /> not started</span></div>
