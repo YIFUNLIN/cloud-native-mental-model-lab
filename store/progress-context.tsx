@@ -12,6 +12,7 @@ type ProgressContextValue = {
   progress: UserProgress;
   hydrated: boolean;
   record: (event: ProgressEvent) => void;
+  reset: () => void;
   lessonProgress: (lessonId: string) => LessonProgress | undefined;
 };
 
@@ -53,7 +54,14 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  const value = useMemo<ProgressContextValue>(() => ({ progress, hydrated, record, lessonProgress: (lessonId) => progress.lessons[lessonId] }), [progress, hydrated, record]);
+  const reset = useCallback(() => {
+    const next = emptyProgress();
+    repository.saveProgress(next);
+    setProgress(next);
+    localAnalytics.track('progress_reset', {});
+  }, []);
+
+  const value = useMemo<ProgressContextValue>(() => ({ progress, hydrated, record, reset, lessonProgress: (lessonId) => progress.lessons[lessonId] }), [progress, hydrated, record, reset]);
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 }
 

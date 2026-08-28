@@ -23,5 +23,7 @@ export const desiredStateLesson: Lesson = {
     { id: 'c03-check-2', kind: 'knowledge', question: 'If you delete a standalone Pod with no owning controller, will this ReplicaSet loop replace it?', options: ['Always', 'No — no ReplicaSet owns that desired state', 'Only after five minutes'], answer: 'No — no ReplicaSet owns that desired state', hint: 'Reconciliation needs a controller and declared intent.', explanation: 'Kubernetes does not recreate every deleted Pod automatically. A controller such as a ReplicaSet must own the desired state that calls for a replacement.' },
   ],
   keyTakeaway: 'Kubernetes continuously moves Actual State toward Desired State; it is a control loop, not a one-time command.',
-  prerequisites: ['deployment-replicaset-pod'], nextLessons: [], accent: 'lime',
+  prerequisites: ['deployment-replicaset-pod'], nextLessons: ['scheduler'], accent: 'lime',
+  ckaDomains: ['Workloads & Scheduling', 'Troubleshooting', 'Cluster Architecture, Installation & Configuration'], jobSkills: ['Control-loop reasoning', 'Drift diagnosis'],
+  sources: [{ label: 'Kubernetes controllers', url: 'https://kubernetes.io/docs/concepts/architecture/controller/' }],
 };

@@ -30,9 +30,9 @@ export default function DashboardPreview() {
         <div className="sidebar-bottom">
           <div className="streak-card">
             <span className="streak-label">CURRENT PATH</span><strong>Kubernetes<br />Fundamentals</strong>
-            <span className="mini-progress"><i style={{ width: `${overall}%` }} /></span><small>{completedCount} of 3 concepts complete</small>
+            <span className="mini-progress"><i style={{ width: `${overall}%` }} /></span><small>{completedCount} of {lessons.length} concepts complete</small>
           </div>
-          <button className="settings-button" type="button"><span>⚙</span>Settings</button>
+          <button className="settings-button" type="button" disabled><span>⚙</span>Settings</button>
         </div>
       </aside>
 
@@ -45,7 +45,7 @@ export default function DashboardPreview() {
         <section className="continue-card" aria-labelledby="continue-heading">
           <div className="continue-copy">
             <span className="section-kicker"><i /> CONTINUE LEARNING</span>
-            <p className="lesson-index">LESSON {String(continueLesson.order).padStart(2, '0')} <span>/ 03</span></p>
+            <p className="lesson-index">LESSON {String(continueLesson.order).padStart(2, '0')} <span>/ {String(lessons.length).padStart(2, '0')}</span></p>
             <h2 id="continue-heading">{continueLesson.title.split(' → ').map((part, index) => <span key={part}>{index > 0 && <b> → </b>}{part}</span>)}</h2>
             <p className="core-question">{continueLesson.coreQuestion}</p>
             <div className="continue-meta"><span>{continueLesson.difficulty.toUpperCase()}</span><span>{continueLesson.estimatedMinutes} MIN</span><span>INTERACTIVE</span></div>
@@ -72,10 +72,10 @@ export default function DashboardPreview() {
             <span className="section-kicker">TODAY&apos;S FOCUS</span>
             <div className="progress-ring" style={{ '--progress': `${overall * 3.6}deg` } as React.CSSProperties}><span><b>{overall}</b>%<small>OVERALL</small></span></div>
             <p>{overall ? 'Your progress is saved on this device. Keep strengthening the lowest-scoring relationship.' : 'Complete your first simulation to begin mapping your Kubernetes knowledge.'}</p>
-            <div className="focus-stat"><span>Lessons completed</span><strong>{completedCount} / 3</strong></div><div className="focus-stat"><span>Questions answered</span><strong>{answeredCount}</strong></div>
+            <div className="focus-stat"><span>Lessons completed</span><strong>{completedCount} / {lessons.length}</strong></div><div className="focus-stat"><span>Questions answered</span><strong>{answeredCount}</strong></div>
           </aside>
         </section>
-        <section className="panel weak-panel"><div><span className="section-kicker">NEEDS REVIEW</span><h3>Weak concepts</h3><p>Low mastery is a signal, not a grade. Revisit the interaction that produced it.</p></div><div className="weak-list">{lessons.map((lesson) => { const score = calculateMastery(lesson, progress.lessons[lesson.id]); return <Link href={`/learn/${lesson.slug}`} key={lesson.id}><span>{lesson.shortTitle}</span><strong>{score}%</strong><i><b style={{ width: `${score}%` }} /></i></Link>; })}</div></section>
+        <section className="panel weak-panel"><div><span className="section-kicker">NEEDS REVIEW</span><h3>Weak concepts</h3><p>Low mastery is a signal, not a grade. Revisit the interaction that produced it.</p></div><div className="weak-list">{lessons.filter((lesson) => progress.lessons[lesson.id]?.started).sort((a, b) => calculateMastery(a, progress.lessons[a.id]) - calculateMastery(b, progress.lessons[b.id])).slice(0, 3).map((lesson) => { const score = calculateMastery(lesson, progress.lessons[lesson.id]); return <Link href={`/learn/${lesson.slug}`} key={lesson.id}><span>{lesson.shortTitle}</span><strong>{score}%</strong><i><b style={{ width: `${score}%` }} /></i></Link>; })}{!Object.keys(progress.lessons).length && <Link href="/learn/container-pod-node"><span>Start the first concept</span><strong>→</strong><i><b style={{ width: '4%' }} /></i></Link>}</div></section>
       </main>
     </div>
   );

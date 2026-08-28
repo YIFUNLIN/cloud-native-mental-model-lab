@@ -27,4 +27,6 @@ export const deploymentReplicaSetPodLesson: Lesson = {
   ],
   keyTakeaway: 'A Deployment manages rollout intent; its ReplicaSet maintains the matching Pods.',
   prerequisites: ['container-pod-node'], nextLessons: ['desired-state-reconciliation'], accent: 'blue',
+  ckaDomains: ['Workloads & Scheduling'], jobSkills: ['Rollout diagnosis', 'Workload ownership'],
+  sources: [{ label: 'Deployments', url: 'https://kubernetes.io/docs/concepts/workloads/controllers/deployment/' }, { label: 'ReplicaSets', url: 'https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/' }],
 };

@@ -8,6 +8,7 @@ import { calculateMastery } from '../../engine/mastery/calculate-mastery';
 import { useProgress } from '../../store/progress-context';
 import { ArchitectureGraph } from '../architecture/ArchitectureGraph';
 import { LessonProgress } from './LessonProgress';
+import { LocalTutor } from './LocalTutor';
 import { PredictionQuestion } from './PredictionQuestion';
 import { StateSimulation } from './StateSimulation';
 
@@ -70,8 +71,14 @@ export function LessonRenderer({ lesson, totalLessons }: { lesson: Lesson; total
         <div className="knowledge-grid">{knowledge.map((question) => <PredictionQuestion compact key={question.id} question={question} lessonId={lesson.id} onAnswer={answerQuestion} />)}</div>
       </section>
 
+      <section className="lesson-section tutor-section">
+        <div className="section-number">05</div><div className="lesson-section-heading"><span>MENTAL MODEL COACH</span><h2>Ask from the current system context.</h2><p>This deterministic local coach uses the lesson, selected component, and mastery score. It teaches without sending data to an AI API.</p></div>
+        <LocalTutor lesson={lesson} mastery={mastery} selectedNode={selectedNode} />
+      </section>
+
       <section className="takeaway-section">
         <span>KEY MENTAL MODEL</span><blockquote>{lesson.keyTakeaway}</blockquote>
+        {lesson.sources?.length ? <div className="lesson-sources"><span>OFFICIAL SOURCES</span>{lesson.sources.map((source) => <a href={source.url} key={source.url} target="_blank" rel="noreferrer">{source.label} ↗</a>)}</div> : null}
         <div className="lesson-finish">
           <div><span>{canComplete ? 'MODEL READY' : 'COMPLETE THE LOOP'}</span><p>{canComplete ? 'You explored, changed, predicted, and checked the system.' : 'Finish the simulation and answer all three questions.'}</p></div>
           {progress?.completed && nextSlug ? <Link className="primary-button" href={`/learn/${nextSlug}`}>Next concept <span>→</span></Link> : progress?.completed ? <Link className="primary-button" href="/">Back to dashboard <span>→</span></Link> : <button className="primary-button" type="button" disabled={!canComplete} onClick={() => record({ type: 'lesson_completed', lessonId: lesson.id })}>Complete lesson <span>✓</span></button>}

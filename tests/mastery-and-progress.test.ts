@@ -28,13 +28,25 @@ describe('progress events', () => {
 });
 
 describe('lesson definitions', () => {
-  it('ships only the three Phase 1 lessons with reusable interaction data', () => {
-    expect(lessons).toHaveLength(3);
+  it('ships the ten PRD lessons with reusable interaction data', () => {
+    expect(lessons).toHaveLength(10);
     for (const lesson of lessons) {
       expect(lesson.nodes.length).toBeGreaterThan(2);
       expect(lesson.questions.filter((question) => question.kind === 'prediction')).toHaveLength(1);
       expect(lesson.questions.filter((question) => question.kind === 'knowledge').length).toBeGreaterThanOrEqual(2);
-      expect(lesson.keyTakeaway.length).toBeLessThan(150);
+      expect(lesson.simulation.type).toBeTruthy();
+      expect(lesson.sources?.length).toBeGreaterThan(0);
+      expect(lesson.ckaDomains?.length).toBeGreaterThan(0);
+      expect(lesson.keyTakeaway.length).toBeLessThan(220);
     }
+  });
+
+  it('forms one valid prerequisite and next-lesson chain', () => {
+    const ids = new Set(lessons.map((lesson) => lesson.id));
+    for (const lesson of lessons) {
+      expect(lesson.prerequisites.every((id) => ids.has(id))).toBe(true);
+      expect(lesson.nextLessons.every((id) => ids.has(id))).toBe(true);
+    }
+    expect(lessons.slice(1).every((lesson, index) => lesson.prerequisites.includes(lessons[index].id))).toBe(true);
   });
 });

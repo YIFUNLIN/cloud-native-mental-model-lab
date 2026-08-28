@@ -9,9 +9,9 @@ export function LearningPath() {
   const { progress } = useProgress();
   const overall = calculateOverallMastery(lessons, progress.lessons);
   return <div className="learning-path-page">
-    <header className="path-page-header"><span className="breadcrumb">LEARN / KUBERNETES FUNDAMENTALS</span><div><h1>Follow the system, layer by layer.</h1><span className="path-overall"><b>{overall}%</b> overall mastery</span></div><p>Three concepts. One connected mental model. Each lesson unlocks a relationship you will use throughout Kubernetes.</p></header>
+    <header className="path-page-header"><span className="breadcrumb">LEARN / CLOUD NATIVE FOUNDATIONS</span><div><h1>Follow the system, layer by layer.</h1><span className="path-overall"><b>{overall}%</b> overall mastery</span></div><p>Ten interactive concepts. One connected mental model from container runtime through traffic, storage, GitOps, and incident diagnosis.</p></header>
     <section className="path-map">
-      <div className="path-map-head"><span>PHASE 01 · FOUNDATIONS</span><strong>INTERACT → PREDICT → OBSERVE → UNDERSTAND</strong></div>
+      <div className="path-map-head"><span>CORE PATH · 10 CONCEPTS</span><strong>INTERACT → PREDICT → OBSERVE → UNDERSTAND</strong></div>
       {lessons.map((lesson, index) => {
         const item = progress.lessons[lesson.id];
         const mastery = calculateMastery(lesson, item);

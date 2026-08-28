@@ -47,7 +47,46 @@ export type ReconciliationSimulation = {
   desiredReplicas: number;
 };
 
-export type SimulationDefinition = HierarchySimulation | ReplicaSimulation | ReconciliationSimulation;
+export type SimulationVisualNode = {
+  label: string;
+  detail: string;
+  status: 'healthy' | 'selected' | 'rejected' | 'warning' | 'failed' | 'pending';
+};
+
+export type ChoiceSimulationOption = {
+  id: string;
+  label: string;
+  result: string;
+  explanation: string;
+  tone: 'success' | 'warning' | 'danger' | 'info';
+  visualNodes: SimulationVisualNode[];
+  facts: string[];
+};
+
+export type ChoiceSimulation = {
+  type: 'choice-scenario';
+  instruction: string;
+  controlLabel: string;
+  options: ChoiceSimulationOption[];
+};
+
+export type TimelineSimulationFrame = {
+  label: string;
+  description: string;
+  metric: string;
+  visualNodes: SimulationVisualNode[];
+};
+
+export type TimelineSimulation = {
+  type: 'timeline-scenario';
+  instruction: string;
+  actionLabel: string;
+  frames: TimelineSimulationFrame[];
+};
+
+export type SimulationDefinition = HierarchySimulation | ReplicaSimulation | ReconciliationSimulation | ChoiceSimulation | TimelineSimulation;
+
+export type LessonSource = { label: string; url: string };
 
 export interface Lesson {
   id: string;
@@ -68,4 +107,7 @@ export interface Lesson {
   prerequisites: string[];
   nextLessons: string[];
   accent: 'cyan' | 'blue' | 'lime';
+  ckaDomains?: string[];
+  jobSkills?: string[];
+  sources?: LessonSource[];
 }

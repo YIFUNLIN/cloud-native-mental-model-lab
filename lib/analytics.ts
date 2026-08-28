@@ -5,7 +5,9 @@ export type AnalyticsEventName =
   | 'simulation_completed'
   | 'question_answered'
   | 'hint_requested'
-  | 'concept_clicked';
+  | 'concept_clicked'
+  | 'tutor_action'
+  | 'progress_reset';
 
 export interface AnalyticsClient {
   track(event: AnalyticsEventName, properties?: Record<string, string | number | boolean>): void;

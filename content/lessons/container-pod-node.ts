@@ -25,4 +25,6 @@ export const containerPodNodeLesson: Lesson = {
   ],
   keyTakeaway: 'Kubernetes schedules Pods onto Nodes; containers run together inside those Pods.',
   prerequisites: [], nextLessons: ['deployment-replicaset-pod'], accent: 'cyan',
+  ckaDomains: ['Workloads & Scheduling', 'Cluster Architecture, Installation & Configuration'], jobSkills: ['Runtime hierarchy', 'Container failure triage'],
+  sources: [{ label: 'Pods', url: 'https://kubernetes.io/docs/concepts/workloads/pods/' }, { label: 'Nodes', url: 'https://kubernetes.io/docs/concepts/architecture/nodes/' }],
 };

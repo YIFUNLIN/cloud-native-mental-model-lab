@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { ArchitectureNode } from '../components/architecture/ArchitectureNode';
 import { LessonProgress } from '../components/learning/LessonProgress';
 import { PredictionQuestion } from '../components/learning/PredictionQuestion';
+import { StateSimulation } from '../components/learning/StateSimulation';
 import { lessons } from '../content/lessons';
 
 describe('ArchitectureNode', () => {
@@ -31,5 +32,24 @@ describe('PredictionQuestion', () => {
     fireEvent.click(screen.getByRole('button', { name: /No — the failure is inside the Pod/i }));
     expect(screen.getByText(question.explanation)).toBeInTheDocument();
     expect(onAnswer).toHaveBeenCalledWith(question.id, true);
+  });
+});
+
+describe('StateSimulation', () => {
+  it('changes the visible backend state when a Service selector changes', () => {
+    const lesson = lessons.find((item) => item.id === 'service-discovery')!;
+    const onComplete = vi.fn();
+    render(<StateSimulation lesson={lesson} explored={[]} onComplete={onComplete} />);
+    fireEvent.click(screen.getByRole('button', { name: 'app=api' }));
+    expect(screen.getByText('The backend set switches to api-a')).toBeInTheDocument();
+    expect(screen.getByText('endpoint 10.2.0.21')).toBeInTheDocument();
+    expect(onComplete).toHaveBeenCalledOnce();
+  });
+
+  it('renders all storage timeline states before the scenario starts', () => {
+    const lesson = lessons.find((item) => item.id === 'persistent-storage')!;
+    render(<StateSimulation lesson={lesson} explored={[]} onComplete={vi.fn()} />);
+    expect(screen.getAllByText('Pod is serving data')).toHaveLength(2);
+    expect(screen.getByRole('button', { name: /Delete postgres-0/i })).toBeInTheDocument();
   });
 });

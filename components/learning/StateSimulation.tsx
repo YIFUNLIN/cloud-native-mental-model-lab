@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { Lesson, ReplicaSimulation as ReplicaDefinition, ReconciliationSimulation as ReconcileDefinition } from '../../types/lesson';
+import type { ChoiceSimulation as ChoiceDefinition, Lesson, ReplicaSimulation as ReplicaDefinition, ReconciliationSimulation as ReconcileDefinition, SimulationVisualNode, TimelineSimulation as TimelineDefinition } from '../../types/lesson';
 import { replicaSequence, type ReplicaState } from '../../engine/simulation/replica';
 import { initialReconciliationState, reconciliationSequence, type ReconciliationState } from '../../engine/simulation/reconciliation';
 import { localAnalytics } from '../../lib/analytics';
@@ -76,9 +76,64 @@ function ReconciliationSimulation({ definition, lessonId, onComplete }: { defini
   </div>;
 }
 
+function SimulationNodeGrid({ nodes }: { nodes: SimulationVisualNode[] }) {
+  return <div className="scenario-node-grid">{nodes.map((node) => <div className={`scenario-node ${node.status}`} key={`${node.label}-${node.detail}`}><i /><span><b>{node.label}</b><small>{node.detail}</small></span><em>{node.status}</em></div>)}</div>;
+}
+
+function ChoiceScenario({ definition, lessonId, onComplete }: { definition: ChoiceDefinition; lessonId: string; onComplete: () => void }) {
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const selected = definition.options.find((option) => option.id === selectedId);
+
+  function choose(optionId: string) {
+    setSelectedId(optionId);
+    localAnalytics.track('simulation_started', { lessonId, action: optionId });
+    onComplete();
+    localAnalytics.track('simulation_completed', { lessonId, outcome: optionId });
+  }
+
+  return <div className="choice-simulation">
+    <div className="scenario-controls"><span>{definition.controlLabel}</span><div>{definition.options.map((option) => <button className={selectedId === option.id ? 'active' : ''} type="button" key={option.id} onClick={() => choose(option.id)}>{option.label}</button>)}</div></div>
+    {selected ? <div className="scenario-outcome"><div className={`scenario-result ${selected.tone}`}><span>OBSERVED STATE</span><h3>{selected.result}</h3><p>{selected.explanation}</p></div><SimulationNodeGrid nodes={selected.visualNodes} /><div className="scenario-facts">{selected.facts.map((fact) => <span key={fact}>{fact}</span>)}</div></div> : <div className="scenario-empty"><i>?</i><div><b>Commit to one system change</b><p>The architecture will update immediately. Compare the resulting nodes and state facts.</p></div></div>}
+  </div>;
+}
+
+function TimelineScenario({ definition, lessonId, onComplete }: { definition: TimelineDefinition; lessonId: string; onComplete: () => void }) {
+  const [frameIndex, setFrameIndex] = useState(0);
+  const [running, setRunning] = useState(false);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const frame = definition.frames[frameIndex];
+
+  function run() {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+    setFrameIndex(0);
+    setRunning(true);
+    localAnalytics.track('simulation_started', { lessonId, action: definition.actionLabel });
+    definition.frames.slice(1).forEach((_, index) => timers.current.push(setTimeout(() => {
+      const nextIndex = index + 1;
+      setFrameIndex(nextIndex);
+      if (nextIndex === definition.frames.length - 1) {
+        setRunning(false);
+        onComplete();
+        localAnalytics.track('simulation_completed', { lessonId });
+      }
+    }, (index + 1) * 850)));
+  }
+
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  return <div className="timeline-simulation">
+    <div className="timeline-stage-bar">{definition.frames.map((item, index) => <span className={index < frameIndex ? 'done' : index === frameIndex ? 'active' : ''} key={item.label}><i>{index < frameIndex ? '✓' : index + 1}</i>{item.label}</span>)}</div>
+    <div className="timeline-current"><div><span>CURRENT STATE</span><h3>{frame.label}</h3><p>{frame.description}</p></div><strong>{frame.metric}</strong></div>
+    <SimulationNodeGrid nodes={frame.visualNodes} />
+    <button className="scenario-action" type="button" onClick={run} disabled={running}>{running ? 'Observing control loop…' : definition.actionLabel}<span>→</span></button>
+  </div>;
+}
+
 export function StateSimulation({ lesson, explored, onComplete }: { lesson: Lesson; explored: string[]; onComplete: () => void }) {
   const definition = lesson.simulation;
   if (definition.type === 'hierarchy-explore') return <HierarchySimulation lesson={lesson} explored={explored} onComplete={onComplete} />;
   if (definition.type === 'replica-scale') return <ReplicaSimulation definition={definition} lessonId={lesson.id} onComplete={onComplete} />;
-  return <ReconciliationSimulation definition={definition} lessonId={lesson.id} onComplete={onComplete} />;
+  if (definition.type === 'reconciliation') return <ReconciliationSimulation definition={definition} lessonId={lesson.id} onComplete={onComplete} />;
+  if (definition.type === 'choice-scenario') return <ChoiceScenario definition={definition} lessonId={lesson.id} onComplete={onComplete} />;
+  return <TimelineScenario definition={definition} lessonId={lesson.id} onComplete={onComplete} />;
 }
