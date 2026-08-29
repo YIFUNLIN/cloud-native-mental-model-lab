@@ -25,11 +25,11 @@ export function localTutorResponse(action: TutorAction, lesson: Lesson, mastery:
   const guide = beginnerGuides[lesson.id];
 
   if (locale === 'zh-TW' && guide) {
-    if (action === 'simple') return { eyebrow: '白話解釋', title: guide.analogy, body: `${guide.problem} 最後只要記住：${guide.takeaway}` };
-    if (action === 'why') return { eyebrow: '設計原因', title: 'Kubernetes 為什麼要把責任拆成多個物件？', body: guide.why, prompt: `如果 ${focus.type} 消失了，哪一個元件還保留足以恢復的狀態？` };
-    if (action === 'failure') return { eyebrow: '故障情境', title: `假設 ${focus.label} 發生故障`, body: '先不要猜最終結果。請依序說出：哪個狀態改變、哪個元件會觀察到、哪一段流程會先停止。', prompt: guide.mistakes[0] };
+    if (action === 'simple') return { eyebrow: '白話解釋 / PLAIN EXPLANATION', title: guide.analogy, body: `先看它解決的真實問題：${guide.problem} 所以這課的核心是：${guide.takeaway}`, prompt: '請先用自己的話重講一次，然後再看下方的正式術語。' };
+    if (action === 'why') return { eyebrow: '設計原因 / DESIGN REASONING', title: 'Kubernetes 為什麼不把所有工作都塞進同一個元件？', body: `這是在拆分責任與故障邊界。${guide.why}`, prompt: `如果 ${focus.type} 消失，誰還保留期望狀態？誰負責觀察並採取下一步動作？` };
+    if (action === 'failure') return { eyebrow: '故障情境 / FAILURE SCENARIO', title: `假設 ${focus.label} 剛剛發生故障`, body: '不要先背答案。照這個順序追：① 什麼 observed state 改變？② 哪個 controller 或 component 會最先看見？③ desired state 還在不在？④ user traffic 最後受到什麼影響？', prompt: `先排除這個常見誤區：${guide.mistakes[0]}` };
     if (action === 'compare') return { eyebrow: '比較責任', title: `${focus.type} 與 ${other.type} 有什麼不同？`, body: `${focus.type} 的範圍是「${focus.scope}」；${other.type} 的範圍是「${other.scope}」。先判斷誰保存意圖、誰代表執行中的事實。`, prompt: '請用「誰管理誰、誰觀察誰、誰可以被替換」回答。' };
-    if (action === 'quiz') return { eyebrow: '口頭推理題', title: guide.coreQuestion, body: '先不看下面答案，用自己的話描述至少四個步驟。', prompt: guide.journey[0] };
+    if (action === 'quiz') return { eyebrow: '口頭推理題 / QUIZ', title: guide.coreQuestion, body: '先不看下面答案。用「起始狀態 → 觸發事件 → 觀察者 → 結果」說完一條因果鏈。', prompt: `第一步可以從這裡開始：${guide.journey[0]}` };
     return { eyebrow: '漸進提示', title: mastery < 50 ? '先找出真正的 owner。' : '先追原因，再說結果。', body: mastery < 50 ? `先看 ${focus.type}：它存在於「${focus.scope}」。它保存什麼狀態？又是誰會讀取這個狀態？` : `你目前有 ${mastery}% 熟練度。現在試著說出事件前狀態、觀察變化的元件，以及 reconciliation 後的狀態。`, prompt: guide.mistakes[0] };
   }
 
