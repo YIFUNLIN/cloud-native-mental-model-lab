@@ -5,10 +5,12 @@ import { useState } from 'react';
 import { lessons } from '../content/lessons';
 import { calculateMastery, calculateOverallMastery } from '../engine/mastery/calculate-mastery';
 import { useProgress } from '../store/progress-context';
-import { LocaleToggle } from '../components/navigation/LocaleToggle';
+import { SidebarNavigation } from '../components/navigation/SidebarNavigation';
+import { useLayoutPreferences } from '../store/layout-preferences-context';
 
 export default function DashboardPreview() {
   const { progress } = useProgress();
+  const { sidebarCollapsed } = useLayoutPreferences();
   const [selected, setSelected] = useState<string | null>(null);
   const continueLesson = lessons.find((lesson) => !progress.lessons[lesson.id]?.completed) ?? lessons.at(-1)!;
   const previewNodes = continueLesson.nodes.filter((node) => node.type !== 'Cluster').slice(0, 3);
@@ -17,26 +19,8 @@ export default function DashboardPreview() {
   const completedCount = lessons.filter((lesson) => progress.lessons[lesson.id]?.completed).length;
   const answeredCount = Object.values(progress.lessons).reduce((sum, item) => sum + Object.keys(item.questionAnswers).length, 0);
   return (
-    <div className="app-shell">
-      <aside className="sidebar">
-        <Link className="brand" href="/" aria-label="Mental Model Lab home">
-          <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
-          <span>MENTAL<br />MODEL LAB</span>
-        </Link>
-        <nav className="main-nav" aria-label="Primary navigation">
-          <Link className="nav-item active" href="/"><span className="nav-glyph">⌁</span>Learn</Link>
-          <Link className="nav-item" href="/concepts"><span className="nav-glyph">◇</span>Concept Map</Link>
-          <Link className="nav-item" href="/progress"><span className="nav-glyph">◫</span>Progress</Link>
-        </nav>
-        <div className="sidebar-bottom">
-          <LocaleToggle />
-          <div className="streak-card">
-            <span className="streak-label">INTERACTIVE ACADEMY</span><strong>Cloud Native<br />Learning Tracks</strong>
-            <span className="mini-progress"><i style={{ width: `${overall}%` }} /></span><small>{completedCount} of {lessons.length} concepts complete</small>
-          </div>
-          <button className="settings-button" type="button" disabled><span>⚙</span>Settings</button>
-        </div>
-      </aside>
+    <div className={`app-shell ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
+      <SidebarNavigation active="dashboard" />
 
       <main className="main-content">
         <header className="topbar">

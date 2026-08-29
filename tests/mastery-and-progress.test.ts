@@ -3,6 +3,7 @@ import { lessons } from '../content/lessons';
 import { calculateMastery } from '../engine/mastery/calculate-mastery';
 import { applyProgressEvent } from '../store/progress-context';
 import { emptyProgress } from '../store/progress-repository';
+import { LocalProgressRepository } from '../store/local-progress-repository';
 
 describe('mastery model', () => {
   it('uses the PRD 30/20/30/20 weighting', () => {
@@ -24,6 +25,29 @@ describe('progress events', () => {
     expect(progress.lessons['container-pod-node'].started).toBe(true);
     expect(progress.lessons['container-pod-node'].exploredNodeIds).toEqual(['pod-web']);
     expect(progress.lessons['container-pod-node'].lastVisitedAt).toBe('latest');
+  });
+
+  it('keeps the furthest reading percentage while saving the latest scroll position', () => {
+    let progress = applyProgressEvent(emptyProgress(), { type: 'reading_progressed', lessonId: 'container-pod-node', readingPercent: 43.4, lastScrollY: 840 }, 'first');
+    progress = applyProgressEvent(progress, { type: 'reading_progressed', lessonId: 'container-pod-node', readingPercent: 18, lastScrollY: 220 }, 'second');
+    expect(progress.lessons['container-pod-node'].readingPercent).toBe(43);
+    expect(progress.lessons['container-pod-node'].lastScrollY).toBe(220);
+  });
+
+  it('lets a learner manually mark a unit complete and undo the mark without deleting work', () => {
+    let progress = applyProgressEvent(emptyProgress(), { type: 'node_explored', lessonId: 'container-pod-node', nodeId: 'pod-web' }, 'first');
+    progress = applyProgressEvent(progress, { type: 'lesson_completion_set', lessonId: 'container-pod-node', completed: true }, 'second');
+    progress = applyProgressEvent(progress, { type: 'lesson_completion_set', lessonId: 'container-pod-node', completed: false }, 'third');
+    expect(progress.lessons['container-pod-node'].completed).toBe(false);
+    expect(progress.lessons['container-pod-node'].exploredNodeIds).toEqual(['pod-web']);
+  });
+
+  it('upgrades older local progress with reading defaults instead of discarding it', () => {
+    window.localStorage.setItem('mental-model-lab-progress-v1', JSON.stringify({ version: 1, lessons: { old: { lessonId: 'old', started: true, completed: true, exploredNodeIds: ['pod'], simulationCompleted: true, questionAnswers: {}, lastVisitedAt: 'then' } } }));
+    const saved = new LocalProgressRepository().getProgress();
+    expect(saved.lessons.old.completed).toBe(true);
+    expect(saved.lessons.old.readingPercent).toBe(0);
+    expect(saved.lessons.old.lastScrollY).toBe(0);
   });
 });
 

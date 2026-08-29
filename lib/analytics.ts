@@ -7,6 +7,8 @@ export type AnalyticsEventName =
   | 'hint_requested'
   | 'concept_clicked'
   | 'tutor_action'
+  | 'reading_progressed'
+  | 'lesson_completion_changed'
   | 'progress_reset';
 
 export interface AnalyticsClient {

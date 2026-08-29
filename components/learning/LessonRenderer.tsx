@@ -11,16 +11,19 @@ import { LessonBlockRenderer } from './LessonBlockRenderer';
 import { BeginnerGuideSection } from './BeginnerGuideSection';
 import { useLocale } from '../../store/locale-context';
 import { localizeLesson } from '../../content/localize-lesson';
+import { useLayoutPreferences } from '../../store/layout-preferences-context';
+import { LessonReadingToolbar } from './LessonReadingToolbar';
 
 export function LessonRenderer({ lesson, totalLessons }: { lesson: Lesson; totalLessons: number }) {
   const { locale, t } = useLocale();
   const displayLesson = useMemo(() => localizeLesson(lesson, locale), [lesson, locale]);
-  const { lessonProgress, record } = useProgress();
+  const { lessonProgress, record, hydrated } = useProgress();
+  const { lessonNavCollapsed } = useLayoutPreferences();
   const progress = lessonProgress(lesson.id);
   const [selectedNode, setSelectedNode] = useState<ArchitectureNode | null>(null);
   const mastery = calculateMastery(lesson, progress);
 
-  useEffect(() => { record({ type: 'lesson_started', lessonId: lesson.id }); }, [lesson.id, record]);
+  useEffect(() => { if (hydrated) record({ type: 'lesson_started', lessonId: lesson.id }); }, [hydrated, lesson.id, record]);
 
   function selectNode(node: ArchitectureNode) {
     setSelectedNode(node);
@@ -35,7 +38,8 @@ export function LessonRenderer({ lesson, totalLessons }: { lesson: Lesson; total
   const objectiveState = useMemo(() => [explored.length > 0, Boolean(progress?.simulationCompleted), allAnswered], [explored.length, progress?.simulationCompleted, allAnswered]);
 
   return (
-    <div className="lesson-academy-layout"><AcademyLessonNav currentLessonId={lesson.id} /><div className="lesson-page">
+    <div className={`lesson-academy-layout ${lessonNavCollapsed ? 'lesson-nav-hidden' : ''}`}><AcademyLessonNav currentLessonId={lesson.id} /><div className="lesson-page">
+      <LessonReadingToolbar lessonId={lesson.id} />
       <header className="lesson-header">
         <div className="lesson-header-row"><span className="back-link">{t('interactiveUnit')}</span><LessonProgress current={lesson.order} total={totalLessons} mastery={mastery} /></div>
         <span className="lesson-label">{t('concept')} {String(lesson.order).padStart(2, '0')} · {lesson.difficulty.toUpperCase()} · {lesson.estimatedMinutes} MIN</span>

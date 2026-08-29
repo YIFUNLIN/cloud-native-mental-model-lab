@@ -19,7 +19,7 @@ type ProgressContextValue = {
 const ProgressContext = createContext<ProgressContextValue | null>(null);
 
 function freshLessonProgress(lessonId: string): LessonProgress {
-  return { lessonId, started: false, completed: false, exploredNodeIds: [], simulationCompleted: false, questionAnswers: {}, lastVisitedAt: null };
+  return { lessonId, started: false, completed: false, readingPercent: 0, lastScrollY: 0, exploredNodeIds: [], simulationCompleted: false, questionAnswers: {}, lastVisitedAt: null };
 }
 
 export function applyProgressEvent(current: UserProgress, event: ProgressEvent, now = new Date().toISOString()): UserProgress {
@@ -31,6 +31,16 @@ export function applyProgressEvent(current: UserProgress, event: ProgressEvent, 
   if (event.type === 'simulation_completed') next = { ...next, started: true, simulationCompleted: true };
   if (event.type === 'question_answered') next = { ...next, started: true, questionAnswers: { ...next.questionAnswers, [event.questionId]: event.correct } };
   if (event.type === 'lesson_completed') next = { ...next, started: true, completed: true };
+  if (event.type === 'lesson_completion_set') next = { ...next, started: true, completed: event.completed };
+  if (event.type === 'reading_progressed') {
+    const readingPercent = Math.max(0, Math.min(100, Math.round(event.readingPercent)));
+    next = {
+      ...next,
+      started: true,
+      readingPercent: Math.max(next.readingPercent ?? 0, readingPercent),
+      lastScrollY: Math.max(0, Math.round(event.lastScrollY)),
+    };
+  }
 
   return { ...current, lessons: { ...current.lessons, [event.lessonId]: next } };
 }
@@ -48,7 +58,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     setProgress((current) => {
       const next = applyProgressEvent(current, event);
       repository.saveProgress(next);
-      const analyticsName = event.type === 'node_explored' ? 'concept_clicked' : event.type;
+      const analyticsName = event.type === 'node_explored' ? 'concept_clicked' : event.type === 'lesson_completion_set' ? 'lesson_completion_changed' : event.type;
       localAnalytics.track(analyticsName, { lessonId: event.lessonId });
       return next;
     });

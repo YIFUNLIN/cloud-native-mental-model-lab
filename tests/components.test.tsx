@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ArchitectureNode } from '../components/architecture/ArchitectureNode';
 import { LessonProgress } from '../components/learning/LessonProgress';
 import { PredictionQuestion } from '../components/learning/PredictionQuestion';
@@ -9,6 +9,10 @@ import { ProgressDashboard } from '../components/learning/ProgressDashboard';
 import { lessons } from '../content/lessons';
 import { LocaleProvider } from '../store/locale-context';
 import { ProgressProvider } from '../store/progress-context';
+import { LayoutPreferencesProvider } from '../store/layout-preferences-context';
+import { AppShell } from '../components/navigation/AppShell';
+
+beforeEach(() => window.localStorage.clear());
 
 describe('ArchitectureNode', () => {
   it('exposes selection and sends the clicked node', () => {
@@ -75,5 +79,15 @@ describe('Mobile learning navigation and readiness', () => {
     expect(screen.getByText('從「看懂」走到「考得過、做得動」。')).toBeInTheDocument();
     expect(screen.getByText('第二層：CKA 命令列實作')).toBeInTheDocument();
     expect(screen.getByText('CKA 之外，還要補成能工作的工程能力。')).toBeInTheDocument();
+  });
+});
+
+describe('Distraction-free layout', () => {
+  it('lets the learner hide and restore the main sidebar', () => {
+    render(<LocaleProvider><ProgressProvider><LayoutPreferencesProvider><AppShell><p>Lesson body</p></AppShell></LayoutPreferencesProvider></ProgressProvider></LocaleProvider>);
+    fireEvent.click(screen.getByRole('button', { name: '隱藏主選單，放大內容' }));
+    expect(document.querySelector('.app-shell')).toHaveClass('sidebar-collapsed');
+    fireEvent.click(screen.getByRole('button', { name: '顯示主選單' }));
+    expect(document.querySelector('.app-shell')).not.toHaveClass('sidebar-collapsed');
   });
 });

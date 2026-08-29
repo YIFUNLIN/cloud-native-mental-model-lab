@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { ProgressProvider } from '../store/progress-context';
 import { LocaleProvider } from '../store/locale-context';
+import { LayoutPreferencesProvider } from '../store/layout-preferences-context';
 import './globals.css';
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="zh-Hant" suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable}`}><LocaleProvider><ProgressProvider>{children}</ProgressProvider></LocaleProvider></body>
+      <body className={`${geistSans.variable} ${geistMono.variable}`}><LocaleProvider><ProgressProvider><LayoutPreferencesProvider>{children}</LayoutPreferencesProvider></ProgressProvider></LocaleProvider></body>
     </html>
   );
 }

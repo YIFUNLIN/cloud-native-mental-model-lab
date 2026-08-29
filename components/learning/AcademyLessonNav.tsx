@@ -11,7 +11,7 @@ import { localizeTrack } from '../../content/localize-track';
 import { useState } from 'react';
 
 export function AcademyLessonNav({ currentLessonId }: { currentLessonId: string }) {
-  const { progress } = useProgress();
+  const { progress, record } = useProgress();
   const { locale } = useLocale();
   const [menuOpen, setMenuOpen] = useState(false);
   return <aside className="lesson-academy-nav">
@@ -27,7 +27,11 @@ export function AcademyLessonNav({ currentLessonId }: { currentLessonId: string 
           const displayLesson = localizeLesson(lesson, locale);
           const item = progress.lessons[lesson.id];
           const mastery = calculateMastery(lesson, item);
-          return <Link className={`${lesson.id === currentLessonId ? 'current' : ''} ${item?.completed ? 'completed' : ''}`} href={`/learn/${lesson.slug}`} key={lesson.id} onClick={() => setMenuOpen(false)}><span>{item?.completed ? '✓' : String(lesson.order).padStart(2, '0')}</span><p>{displayLesson.shortTitle}<small>{mastery}% {locale === 'zh-TW' ? '熟練度' : 'mastery'}</small></p></Link>;
+          const readingPercent = item?.readingPercent ?? 0;
+          const completionLabel = item?.completed
+            ? (locale === 'zh-TW' ? `取消「${displayLesson.shortTitle}」的完成標記` : `Mark ${displayLesson.shortTitle} incomplete`)
+            : (locale === 'zh-TW' ? `標記「${displayLesson.shortTitle}」為已完成` : `Mark ${displayLesson.shortTitle} complete`);
+          return <div className="academy-nav-unit" key={lesson.id}><Link className={`${lesson.id === currentLessonId ? 'current' : ''} ${item?.completed ? 'completed' : ''}`} href={`/learn/${lesson.slug}`} onClick={() => setMenuOpen(false)}><span>{item?.completed ? '✓' : String(lesson.order).padStart(2, '0')}</span><p>{displayLesson.shortTitle}<small>{readingPercent}% {locale === 'zh-TW' ? '閱讀' : 'read'} · {mastery}% {locale === 'zh-TW' ? '熟練度' : 'mastery'}</small></p></Link><button className={`manual-completion-toggle ${item?.completed ? 'checked' : ''}`} type="button" aria-label={completionLabel} aria-pressed={Boolean(item?.completed)} title={completionLabel} onClick={() => record({ type: 'lesson_completion_set', lessonId: lesson.id, completed: !item?.completed })}><span aria-hidden="true">{item?.completed ? '✓' : ''}</span></button></div>;
         })}</div>
       </details>;
     })}</div>
