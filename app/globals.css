@@ -110,3 +110,78 @@ button,a{touch-action:manipulation}button:focus-visible,a:focus-visible{outline:
 @media(max-width:430px){
   .main-content,.main-content.inner-page{padding-inline:12px}.lesson-header h1{font-size:29px}.continue-copy{padding:26px 19px}.continue-copy h2{font-size:31px}.model-preview{padding-inline:10px}.lesson-hook-block,.beginner-guide-section,.progress-panel{padding:18px}.prediction-card{padding:20px 15px}.takeaway-section{padding:30px 19px}.progress-panel-heading{align-items:flex-start;flex-direction:column}.readiness-stage-grid{gap:9px}.academy-nav-heading>a{font-size:10px}
 }
+
+/* Desktop readability pass: learning state and explanations must never look like decorative microcopy. */
+:root{
+  --type-micro:11px;
+  --type-label:12px;
+  --type-supporting:13px;
+  --type-body:15px;
+}
+
+@media(min-width:681px){
+  body{font-size:16px;line-height:1.55}
+
+  /* Application shell and dashboard */
+  .brand{font-size:13px}.nav-item{font-size:14px}.streak-label,.streak-card small,.breadcrumb,.section-kicker{font-size:var(--type-micro)}
+  .streak-card strong{font-size:14px}.continue-meta,.preview-header,.node-type,.node-inspector>span,.arch-node small{font-size:var(--type-micro)}
+  .core-question{font-size:16px;line-height:1.65}.arch-node strong{font-size:14px}.node-inspector p{font-size:14px}.node-inspector small{font-size:12px}
+  .panel-heading a{font-size:12px}.path-number{font-size:12px}.path-row{min-height:76px}.path-row strong{font-size:15px}.path-row small{font-size:12px}.path-status{font-size:10px}
+  .focus-panel>p,.focus-stat,.weak-panel p,.weak-list a{font-size:13px}.progress-ring span{font-size:12px}.progress-ring small{font-size:10px}
+
+  /* Learning path and compact lesson directory */
+  .path-overall,.path-map-head,.path-card-main>span,.path-card-tags,.locked-label{font-size:11px}.path-card-main p{font-size:14px;line-height:1.65}
+  .path-card-score>div,.path-card-score a{font-size:12px}.path-card-score small{font-size:10px}
+  .featured-path header span,.featured-unit-wrap>a>span,.featured-unit-wrap>a>small,.featured-unit-wrap>a>em{font-size:11px}.featured-path header p{font-size:13px}.featured-unit-wrap>a>strong{font-size:14px;line-height:1.45}
+  .track-filter button{min-height:42px;font-size:13px}.track-filter button span{font-size:11px}
+  .academy-track-header>div>span,.academy-track-header aside>span,.academy-unit-top,.academy-unit-meta,.academy-unit-card>small,.academy-unit-progress>span{font-size:11px}
+  .academy-unit-card h3{font-size:20px}.academy-unit-card>p{font-size:14px;line-height:1.7}
+  .academy-nav-heading>a,.academy-nav-heading>strong,.academy-nav-heading>small,.academy-nav-title-row>strong{font-size:11px}
+  .academy-nav-tracks summary{min-height:52px}.academy-nav-tracks summary>span,.academy-nav-tracks summary>small,.academy-nav-tracks details>div>a>span{font-size:10px}
+  .academy-nav-tracks summary>strong,.academy-nav-tracks details>div>a p{font-size:12px}.academy-nav-tracks details>div>a{min-height:50px}.academy-nav-tracks details>div>a p small{font-size:10px;line-height:1.4}
+
+  /* Lesson framing, architecture and long-form teaching */
+  .back-link,.lesson-progress>div:first-child,.lesson-label,.workbench-top,.section-number{font-size:11px}
+  .objective-track span{font-size:11px}.lesson-hook-block>div>span,.lesson-hook-block aside>span{font-size:11px}.lesson-hook-block h2{font-size:24px}.lesson-hook-block p{font-size:15px;line-height:1.75}.lesson-hook-block aside strong{font-size:14px;line-height:1.55}.lesson-hook-block aside small{font-size:12px;line-height:1.6}
+  .tree-edge-label{font-size:10px}.architecture-node{min-width:180px;min-height:88px}.architecture-node-copy>span{font-size:11px}.architecture-node-copy strong{font-size:14px}.architecture-node-copy small{font-size:12px}.relationship-strip span{font-size:11px}
+  .component-inspector>span{font-size:11px}.component-inspector h3{font-size:17px}.component-inspector p{font-size:15px}.component-inspector small{font-size:12px}
+  .overview-copy p,.deep-dive-panel>p,.deep-dive-panel li,.deep-dive-panel aside p{font-size:15px;line-height:1.8}.deep-dive-tabs button{font-size:13px;line-height:1.45}.deep-dive-tabs button span,.deep-dive-panel>span,.deep-dive-panel aside strong{font-size:11px}
+  .flow-heading span,.operational-flow article small{font-size:11px}.flow-heading strong,.operational-flow article strong{font-size:14px}.operational-flow article p{font-size:14px;line-height:1.65}.operational-flow article em{font-size:12px;line-height:1.55}
+  .incident-title>span,.command-lab-heading>span,.practice-heading>span{font-size:11px}.incident-title p,.command-lab-heading p{font-size:14px;line-height:1.65}.evidence-list span{font-size:12px;line-height:1.5}
+  .incident-options button{min-height:52px;font-size:13px;line-height:1.5}.incident-hint,.incident-hint-copy{font-size:12px}.incident-explanation strong{font-size:11px}.incident-explanation p{font-size:14px;line-height:1.7}
+  .command-lab summary code{font-size:12px}.command-lab details p,.command-lab details small{font-size:13px;line-height:1.65}.command-lab details strong{font-size:11px}
+  .lesson-sources>span{font-size:11px}.lesson-sources a{font-size:12px}.lesson-finish>div>span{font-size:11px}.lesson-finish p{font-size:14px;line-height:1.6}
+
+  /* Predict, explain and local tutor */
+  .question-topline>span{font-size:11px}.question-topline button{font-size:13px}.hint-copy{font-size:13px;line-height:1.6}.hint-copy b{font-size:11px}
+  .question-options button{min-height:58px;font-size:14px;line-height:1.55}.question-options button>span{font-size:11px}.answer-explanation>span{font-size:11px}.answer-explanation p{font-size:14px;line-height:1.7}.answer-explanation button{font-size:12px}
+  .tutor-toolbar>div>span,.tutor-context,.tutor-response>span{font-size:11px}.tutor-toolbar small{font-size:12px}.tutor-actions button{min-height:40px;font-size:12px}.tutor-response p{font-size:15px;line-height:1.75}.tutor-response blockquote{font-size:14px;line-height:1.7}
+
+  /* Interactive engine: labels, status and feedback carry instructional meaning. */
+  .interaction-runtime-bar{min-height:48px}.interaction-runtime-bar span,.interaction-runtime-bar small{font-size:11px}.interaction-runtime-bar strong{font-size:12px}
+  .guided-simulator span{font-size:11px}.guided-simulator small,.guided-simulator em{font-size:11px;line-height:1.5}.guided-simulator strong{font-size:14px;line-height:1.45}.guided-simulator p{font-size:13px;line-height:1.65}.guided-simulator label{font-size:13px}.guided-simulator code{font-size:12px;line-height:1.6}
+  .guided-simulator button{min-height:40px;font-size:12px;line-height:1.4}.sim-guide{min-height:66px}.sim-guide>span{font-size:11px}.sim-guide>strong{font-size:14px;line-height:1.55}.sim-guide>button{font-size:12px}.sim-primary-action{min-height:48px;font-size:13px}.sim-message{font-size:13px;line-height:1.65}
+  .network-layer-track strong{font-size:13px}.network-layer-track small{font-size:11px}.network-failure-controls button,.network-failure-result button{font-size:12px}.network-failure-result strong{font-size:12px}
+  .cka-feedback>span{font-size:11px}.cka-feedback>strong{font-size:14px}.cka-feedback>p{font-size:13px;line-height:1.7}
+
+  /* Concept map, progress and readiness */
+  .concept-legend{font-size:12px}.concept-group-heading>span{font-size:11px}.concept-group-heading h2{font-size:18px}.concept-map-node>span{font-size:10px}.concept-map-node>strong{font-size:14px;line-height:1.45}.concept-map-node>small,.concept-down-arrow small{font-size:11px}
+  .progress-summary-card>span,.local-data-panel span{font-size:11px}.progress-summary-card>p,.progress-summary-card>a{font-size:13px;line-height:1.6}.progress-panel-heading>a{font-size:12px}
+  .mastery-row{min-height:60px}.mastery-row>span,.mastery-row>small{font-size:11px}.mastery-row>strong{font-size:14px}.progress-note{font-size:14px;line-height:1.7}
+  .domain-list>div{min-height:66px}.domain-list span strong{font-size:13px}.domain-list span small,.domain-list em{font-size:11px}.official-link{font-size:12px}.gap-tags span{font-size:12px}.review-callout span{font-size:11px}.review-callout strong{font-size:13px}.local-data-panel p{font-size:13px;line-height:1.65}.local-data-panel button{min-height:42px;font-size:12px}
+  .readiness-stage>div span,.readiness-stage>div em,.capability-head span{font-size:11px}.readiness-stage p,.readiness-stage li,.readiness-stage>strong,.capability-matrix article strong,.capability-matrix article p{font-size:14px;line-height:1.7}
+}
+
+/* The icon-only tablet rail intentionally stays compact between 681px and 980px. */
+@media(min-width:681px) and (max-width:980px){
+  .nav-item,.nav-item.active,.nav-item:not(.active){font-size:0}
+}
+
+/* Phones need readable labels too, while keeping the three-item bottom navigation on one row. */
+@media(max-width:680px){
+  .nav-item,.nav-item.active,.nav-item:not(.active){font-size:11px}
+  .breadcrumb,.section-kicker,.lesson-label,.lesson-progress>div:first-child,.workbench-top{font-size:10px}
+  .architecture-node-copy>span,.component-inspector>span,.question-topline>span,.interaction-runtime-bar span{font-size:10px}
+  .architecture-node-copy strong{font-size:13px}.component-inspector h3{font-size:16px}.component-inspector small{font-size:11px}
+  .question-options button{font-size:13px;line-height:1.5}.answer-explanation p{font-size:14px;line-height:1.7}
+}
