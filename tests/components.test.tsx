@@ -4,8 +4,11 @@ import { ArchitectureNode } from '../components/architecture/ArchitectureNode';
 import { LessonProgress } from '../components/learning/LessonProgress';
 import { PredictionQuestion } from '../components/learning/PredictionQuestion';
 import { StateSimulation } from '../components/learning/StateSimulation';
+import { AcademyLessonNav } from '../components/learning/AcademyLessonNav';
+import { ProgressDashboard } from '../components/learning/ProgressDashboard';
 import { lessons } from '../content/lessons';
 import { LocaleProvider } from '../store/locale-context';
+import { ProgressProvider } from '../store/progress-context';
 
 describe('ArchitectureNode', () => {
   it('exposes selection and sends the clicked node', () => {
@@ -52,5 +55,25 @@ describe('StateSimulation', () => {
     render(<StateSimulation lesson={lesson} explored={[]} onComplete={vi.fn()} />);
     expect(screen.getAllByText('Pod is serving data')).toHaveLength(2);
     expect(screen.getByRole('button', { name: /Delete postgres-0/i })).toBeInTheDocument();
+  });
+});
+
+describe('Mobile learning navigation and readiness', () => {
+  it('keeps the lesson directory compact until the learner opens it', () => {
+    render(<LocaleProvider><ProgressProvider><AcademyLessonNav currentLessonId={lessons[0].id} /></ProgressProvider></LocaleProvider>);
+    const toggle = screen.getByRole('button', { name: /切換單元/ });
+    const menu = document.getElementById('academy-lesson-menu');
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(menu).toHaveClass('nav-collapsed');
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(menu).not.toHaveClass('nav-collapsed');
+  });
+
+  it('separates mental-model mastery from CKA and job readiness', () => {
+    render(<LocaleProvider><ProgressProvider><ProgressDashboard /></ProgressProvider></LocaleProvider>);
+    expect(screen.getByText('從「看懂」走到「考得過、做得動」。')).toBeInTheDocument();
+    expect(screen.getByText('第二層：CKA 命令列實作')).toBeInTheDocument();
+    expect(screen.getByText('CKA 之外，還要補成能工作的工程能力。')).toBeInTheDocument();
   });
 });
