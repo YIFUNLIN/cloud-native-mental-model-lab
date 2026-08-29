@@ -71,9 +71,9 @@ export function LocalTutor({ lesson, mastery, selectedNode }: { lesson: Lesson; 
     <section className="tutor-term-bridge">
       <header><span>{locale === 'zh-TW' ? '從白話到工程現場' : 'FROM PLAIN LANGUAGE TO ENGINEERING'}</span><h3>{locale === 'zh-TW' ? '不只聽懂比喻，還要知道在 YAML 與官方文件裡叫什麼。' : 'Connect the analogy to the term, manifest, and evidence.'}</h3></header>
       <div>
-        <article><span>01</span><small>{locale === 'zh-TW' ? '白話模型 / Plain model' : 'PLAIN MODEL'}</small><strong>{beginnerGuide?.analogy ?? lesson.keyTakeaway}</strong></article>
+        <article><span>01</span><small>{locale === 'zh-TW' ? '白話模型 / Plain model' : 'PLAIN MODEL'}</small><strong>{locale === 'zh-TW' ? (beginnerGuide?.analogy ?? lesson.keyTakeaway) : lesson.keyTakeaway}</strong></article>
         <i aria-hidden="true">→</i>
-        <article><span>02</span><small>{locale === 'zh-TW' ? '正式術語 / Engineering term' : 'ENGINEERING TERM'}</small><strong>{formalTerm?.[0] ?? selectedType}</strong><p>{formalTerm?.[1] ?? selectedNode?.description}</p></article>
+        <article><span>02</span><small>{locale === 'zh-TW' ? '正式術語 / Engineering term' : 'ENGINEERING TERM'}</small><strong>{formalTerm?.[0] ?? selectedType}</strong><p>{locale === 'zh-TW' ? (formalTerm?.[1] ?? selectedNode?.description) : (selectedNode?.description ?? lesson.nodes[0]?.description)}</p></article>
         <i aria-hidden="true">→</i>
         <article><span>03</span><small>{locale === 'zh-TW' ? '設定與證據 / Config & evidence' : 'CONFIG & EVIDENCE'}</small><strong>{manifestExample ? `${manifestExample.kind} · ${manifestExample.command}` : selectedType}</strong><p>{locale === 'zh-TW' ? '回到上方點這個元件，對照右側程式碼、spec/status 與 kubectl 輸出。' : 'Select this component above, then compare its code, spec/status, and kubectl output.'}</p></article>
       </div>
