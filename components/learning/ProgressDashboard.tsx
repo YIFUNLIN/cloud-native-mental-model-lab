@@ -69,9 +69,8 @@ export function ProgressDashboard() {
 
     <section className="progress-panel devops-capability-panel">
       <div className="progress-panel-heading"><div><span className="section-kicker">DEVOPS JOB CAPABILITY</span><h2>{locale === 'zh-TW' ? 'CKA 之外，還要補成能工作的工程能力。' : 'Build job-ready engineering beyond CKA.'}</h2></div></div>
-      <p className="progress-note">{locale === 'zh-TW' ? '台積電公開 DevOps Engineer 資訊特別提到程式語言、CI/CD toolchain、artifact、技術評估與團隊合作；下表把目前內容與下一步分開。' : 'TSMC’s public DevOps Engineer profile highlights programming, CI/CD toolchains, artifacts, technology evaluation, and teamwork. This matrix separates current coverage from the next build.'}</p>
+      <p className="progress-note">{locale === 'zh-TW' ? '正式環境 DevOps 職務通常還需要程式設計、CI/CD toolchain、artifact、技術評估與團隊合作；下表把目前內容與下一步分開。' : 'Production DevOps roles usually also require programming, CI/CD toolchains, artifacts, technology evaluation, and teamwork. This matrix separates current coverage from the next build.'}</p>
       <div className="capability-matrix"><div className="capability-head"><span>{locale === 'zh-TW' ? '能力面向' : 'Capability'}</span><span>{locale === 'zh-TW' ? '目前平台' : 'Today'}</span><span>{locale === 'zh-TW' ? '還要補強' : 'Next'}</span></div>{devopsCapabilityAreas.map((area) => <article key={area.name}><strong>{area.name}</strong><p>{area.current[locale]}</p><p>{area.next[locale]}</p></article>)}</div>
-      <a className="official-link" href="https://www.tsmc.com/static/english/careers/campus_recruitment_2025/index.html" target="_blank" rel="noreferrer">{locale === 'zh-TW' ? '台積電公開 DevOps Engineer 職務資訊' : 'TSMC public DevOps Engineer profile'} ↗</a>
     </section>
 
     <section className="local-data-panel"><div><span>{locale === 'zh-TW' ? '只存在本機' : 'LOCAL DATA ONLY'}</span><p>{locale === 'zh-TW' ? '進度只保存在這個瀏覽器的 localStorage；沒有帳號、伺服器、資料庫或付費服務。' : 'Progress stays in this browser\'s localStorage. No account, server, database, or paid service is used.'}</p></div><button type="button" onClick={resetProgress}>{locale === 'zh-TW' ? '清除本機進度' : 'Reset local progress'}</button></section>

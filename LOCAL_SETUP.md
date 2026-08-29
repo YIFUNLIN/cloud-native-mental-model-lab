@@ -8,7 +8,7 @@
 ## 開啟網站
 
 ```bash
-cd /Users/yifan_folder/cloud-native-mental-model-lab
+cd cloud-native-mental-model-lab
 npm install
 npm run dev
 ```
@@ -33,7 +33,7 @@ npm run build
 Mac 與手機連到同一個 Wi-Fi，改用以下指令啟動：
 
 ```bash
-cd /Users/yifan_folder/cloud-native-mental-model-lab
+cd cloud-native-mental-model-lab
 npm run dev -- --host 0.0.0.0
 ```
 
@@ -46,6 +46,14 @@ ipconfig getifaddr en0
 假設顯示 `192.168.1.20`，手機瀏覽器就開啟 `http://192.168.1.20:3000`。若無法連線，請確認兩台裝置在同一個 Wi-Fi，並允許 macOS 防火牆讓 Node 接收區域網路連線。
 
 手機版會把主導覽固定在底部，語言切換固定在右上角；課程目錄預設收合，點「切換單元」才會展開。
+
+## 建立 GitHub Pages 靜態版本
+
+```bash
+npm run build:static
+```
+
+完成後，純靜態網站位於 `out/`。正式發布請依照 [GITHUB_PAGES_DEPLOY.md](./GITHUB_PAGES_DEPLOY.md) 操作；GitHub Actions 會自動處理 repository 子路徑，不需要手動上傳 `out/`。
 
 ## 能不能只靠這個網站考過 CKA？
 

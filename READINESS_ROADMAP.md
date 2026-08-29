@@ -38,7 +38,7 @@
 
 ## 往 DevOps 工程師還要補什麼
 
-台積電公開 DevOps Engineer 資訊提到程式語言、DevOps quality control、artifact、CI/CD toolchain、技術評估與團隊合作。CKA 只覆蓋其中 Kubernetes 的一部分。
+正式環境 DevOps 職務通常還需要程式語言、DevOps quality control、artifact、CI/CD toolchain、技術評估與團隊合作。CKA 只覆蓋其中 Kubernetes 的一部分。
 
 建議再建立以下可展示能力：
 
@@ -50,8 +50,6 @@
 - Security：least privilege、Pod Security、NetworkPolicy、secret rotation、supply-chain security、policy as code。
 - System Design：cache、queue、database、consistency、idempotency、rate limit、load shedding、HA 與 failure domain。
 - 協作：把模糊事故整理成時間線、證據、影響、決策、修復與預防措施。
-
-公開職務資訊：<https://www.tsmc.com/static/english/careers/campus_recruitment_2025/index.html>
 
 ## 最有說服力的作品集
 

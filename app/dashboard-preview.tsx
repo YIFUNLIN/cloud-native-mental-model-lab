@@ -41,7 +41,7 @@ export default function DashboardPreview() {
       <main className="main-content">
         <header className="topbar">
           <div><span className="breadcrumb">LEARN / DASHBOARD</span><h1>Build the model. <em>Not the muscle memory.</em></h1></div>
-          <div className="profile-dot" aria-label="Local learner profile">YF</div>
+          <div className="profile-dot" aria-label="Local learner profile">L</div>
         </header>
 
         <section className="continue-card" aria-labelledby="continue-heading">
