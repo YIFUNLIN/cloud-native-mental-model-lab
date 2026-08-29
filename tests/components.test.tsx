@@ -5,6 +5,7 @@ import { LessonProgress } from '../components/learning/LessonProgress';
 import { PredictionQuestion } from '../components/learning/PredictionQuestion';
 import { StateSimulation } from '../components/learning/StateSimulation';
 import { lessons } from '../content/lessons';
+import { LocaleProvider } from '../store/locale-context';
 
 describe('ArchitectureNode', () => {
   it('exposes selection and sends the clicked node', () => {
@@ -27,7 +28,7 @@ describe('PredictionQuestion', () => {
   it('reveals the explanation only after an answer', () => {
     const question = lessons[0].questions[0];
     const onAnswer = vi.fn();
-    render(<PredictionQuestion question={question} lessonId={lessons[0].id} onAnswer={onAnswer} />);
+    render(<LocaleProvider><PredictionQuestion question={question} lessonId={lessons[0].id} onAnswer={onAnswer} /></LocaleProvider>);
     expect(screen.queryByText(question.explanation)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /No — the failure is inside the Pod/i }));
     expect(screen.getByText(question.explanation)).toBeInTheDocument();

@@ -26,4 +26,4 @@ npm test
 npm run build
 ```
 
-這套網站目前包含 25 個互動單元、20 種專用模擬器、Deep Dive、Incident Lab 與 CKA 實作任務。所有單元都可直接開啟，先修課只作為建議。涵蓋 Pod、Deployment、Service、Scheduler、Taint、Probe、資源、Affinity、NetworkPolicy、DNS、RBAC、Jobs、控制平面、etcd、升級、GitOps 與可觀測性。CKA 是實作型考試，完成網站後仍應搭配計時的真實 Cluster 練習；需補強的項目已列在 **Progress → Hands-on bridge**。
+這套網站目前包含 26 個互動單元、21 種專用模擬器、初學者白話導讀、Deep Dive、Incident Lab 與 CKA 實作任務。右側／側邊語言開關可切換繁體中文與 English，選擇會保存在瀏覽器。所有單元都可直接開啟，先修課只作為建議。涵蓋網路請求旅程、Pod、Deployment、Service、Scheduler、Taint、Probe、資源、Affinity、NetworkPolicy、DNS、RBAC、Jobs、控制平面、etcd、升級、GitOps 與可觀測性。CKA 是實作型考試，完成網站後仍應搭配計時的真實 Cluster 練習；需補強的項目已列在 **Progress → Hands-on bridge**。

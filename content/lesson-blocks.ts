@@ -21,6 +21,7 @@ const interactionByLesson: Record<string, InteractionId> = {
   'control-plane-troubleshooting': 'control-plane-diagnosis',
   'etcd-backup-restore': 'etcd-recovery',
   'cluster-upgrade': 'cluster-upgrade',
+  'network-request-journey': 'network-journey',
 };
 
 export function interactionForLesson(lessonId: string): InteractionId {

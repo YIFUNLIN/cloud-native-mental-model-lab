@@ -22,6 +22,7 @@ export type InteractionId =
   | 'control-plane-diagnosis'
   | 'etcd-recovery'
   | 'cluster-upgrade'
+  | 'network-journey'
   | 'lesson-simulation';
 export type NodeStatus = 'healthy' | 'pending' | 'failed' | 'creating' | 'selected';
 

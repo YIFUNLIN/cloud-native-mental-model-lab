@@ -10,6 +10,7 @@ import { ServiceRoutingSimulator } from './ServiceRoutingSimulator';
 import { TaintTolerationSimulator } from './TaintTolerationSimulator';
 import { AffinityPlacementSimulator, ClusterDnsSimulator, ClusterUpgradeSimulator, ControlPlaneDiagnosisSimulator, EtcdRecoverySimulator, JobControllerSimulator, NetworkPolicySimulator, RbacAuthorizerSimulator, ResourceBudgetSimulator } from './CkaOperationsSimulators';
 import type { InteractionComponentProps } from './types';
+import { NetworkJourneySimulator } from './NetworkJourneySimulator';
 
 const FallbackLessonSimulation = ({ lesson, onComplete }: InteractionComponentProps) => <StateSimulation lesson={lesson} explored={[]} onComplete={onComplete} />;
 
@@ -34,5 +35,6 @@ export const interactionRegistry: Record<InteractionId, ComponentType<Interactio
   'control-plane-diagnosis': ControlPlaneDiagnosisSimulator,
   'etcd-recovery': EtcdRecoverySimulator,
   'cluster-upgrade': ClusterUpgradeSimulator,
+  'network-journey': NetworkJourneySimulator,
   'lesson-simulation': FallbackLessonSimulation,
 };

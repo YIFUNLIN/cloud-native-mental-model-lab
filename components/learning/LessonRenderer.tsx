@@ -8,8 +8,13 @@ import { useProgress } from '../../store/progress-context';
 import { AcademyLessonNav } from './AcademyLessonNav';
 import { LessonProgress } from './LessonProgress';
 import { LessonBlockRenderer } from './LessonBlockRenderer';
+import { BeginnerGuideSection } from './BeginnerGuideSection';
+import { useLocale } from '../../store/locale-context';
+import { localizeLesson } from '../../content/localize-lesson';
 
 export function LessonRenderer({ lesson, totalLessons }: { lesson: Lesson; totalLessons: number }) {
+  const { locale, t } = useLocale();
+  const displayLesson = useMemo(() => localizeLesson(lesson, locale), [lesson, locale]);
   const { lessonProgress, record } = useProgress();
   const progress = lessonProgress(lesson.id);
   const [selectedNode, setSelectedNode] = useState<ArchitectureNode | null>(null);
@@ -32,14 +37,16 @@ export function LessonRenderer({ lesson, totalLessons }: { lesson: Lesson; total
   return (
     <div className="lesson-academy-layout"><AcademyLessonNav currentLessonId={lesson.id} /><div className="lesson-page">
       <header className="lesson-header">
-        <div className="lesson-header-row"><span className="back-link">INTERACTIVE UNIT</span><LessonProgress current={lesson.order} total={totalLessons} mastery={mastery} /></div>
-        <span className="lesson-label">CONCEPT {String(lesson.order).padStart(2, '0')} · {lesson.difficulty.toUpperCase()} · {lesson.estimatedMinutes} MIN</span>
-        <h1>{lesson.title.split(' → ').map((part, index) => <span key={part}>{index > 0 && <b>→</b>}{part}</span>)}</h1>
-        <p className="lesson-core-question">{lesson.coreQuestion}</p>
-        <div className="objective-track">{lesson.objectives.map((objective, index) => <div className={objectiveState[index] ? 'done' : ''} key={objective}><span>{objectiveState[index] ? '✓' : index + 1}</span>{objective}</div>)}</div>
+        <div className="lesson-header-row"><span className="back-link">{t('interactiveUnit')}</span><LessonProgress current={lesson.order} total={totalLessons} mastery={mastery} /></div>
+        <span className="lesson-label">{t('concept')} {String(lesson.order).padStart(2, '0')} · {lesson.difficulty.toUpperCase()} · {lesson.estimatedMinutes} MIN</span>
+        <h1>{displayLesson.title.split(' → ').map((part, index) => <span key={part}>{index > 0 && <b>→</b>}{part}</span>)}</h1>
+        <p className="lesson-core-question">{displayLesson.coreQuestion}</p>
+        <div className="objective-track">{displayLesson.objectives.map((objective, index) => <div className={objectiveState[index] ? 'done' : ''} key={objective}><span>{objectiveState[index] ? '✓' : index + 1}</span>{objective}</div>)}</div>
       </header>
 
-      {(lesson.blocks ?? []).map((block) => <LessonBlockRenderer block={block} lesson={lesson} progress={progress} selectedNode={selectedNode} explored={explored} mastery={mastery} canComplete={canComplete} onSelectNode={selectNode} onSimulationComplete={completeSimulation} onAnswer={answerQuestion} onLessonComplete={() => record({ type: 'lesson_completed', lessonId: lesson.id })} key={block.id} />)}
+      <BeginnerGuideSection lesson={lesson} />
+
+      {(lesson.blocks ?? []).map((block) => <LessonBlockRenderer block={block} lesson={displayLesson} progress={progress} selectedNode={selectedNode} explored={explored} mastery={mastery} canComplete={canComplete} onSelectNode={selectNode} onSimulationComplete={completeSimulation} onAnswer={answerQuestion} onLessonComplete={() => record({ type: 'lesson_completed', lessonId: lesson.id })} key={block.id} />)}
     </div></div>
   );
 }

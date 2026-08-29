@@ -1,4 +1,6 @@
 import type { ArchitectureNode, Lesson } from '../../types/lesson';
+import type { Locale } from '../../types/locale';
+import { beginnerGuides } from '../../content/beginner-guides';
 
 export type TutorAction = 'simple' | 'why' | 'failure' | 'compare' | 'quiz' | 'hint';
 
@@ -16,10 +18,20 @@ function relationship(lesson: Lesson) {
   return source && target ? `${source} → ${target}` : lesson.shortTitle;
 }
 
-export function localTutorResponse(action: TutorAction, lesson: Lesson, mastery: number, selectedNode?: ArchitectureNode | null): TutorResponse {
+export function localTutorResponse(action: TutorAction, lesson: Lesson, mastery: number, selectedNode?: ArchitectureNode | null, locale: Locale = 'en'): TutorResponse {
   const prediction = lesson.questions.find((question) => question.kind === 'prediction')!;
   const focus = selectedNode ?? lesson.nodes[0];
   const other = lesson.nodes.find((node) => node.id !== focus.id && node.type !== focus.type) ?? lesson.nodes[1];
+  const guide = beginnerGuides[lesson.id];
+
+  if (locale === 'zh-TW' && guide) {
+    if (action === 'simple') return { eyebrow: '白話解釋', title: guide.analogy, body: `${guide.problem} 最後只要記住：${guide.takeaway}` };
+    if (action === 'why') return { eyebrow: '設計原因', title: 'Kubernetes 為什麼要把責任拆成多個物件？', body: guide.why, prompt: `如果 ${focus.type} 消失了，哪一個元件還保留足以恢復的狀態？` };
+    if (action === 'failure') return { eyebrow: '故障情境', title: `假設 ${focus.label} 發生故障`, body: '先不要猜最終結果。請依序說出：哪個狀態改變、哪個元件會觀察到、哪一段流程會先停止。', prompt: guide.mistakes[0] };
+    if (action === 'compare') return { eyebrow: '比較責任', title: `${focus.type} 與 ${other.type} 有什麼不同？`, body: `${focus.type} 的範圍是「${focus.scope}」；${other.type} 的範圍是「${other.scope}」。先判斷誰保存意圖、誰代表執行中的事實。`, prompt: '請用「誰管理誰、誰觀察誰、誰可以被替換」回答。' };
+    if (action === 'quiz') return { eyebrow: '口頭推理題', title: guide.coreQuestion, body: '先不看下面答案，用自己的話描述至少四個步驟。', prompt: guide.journey[0] };
+    return { eyebrow: '漸進提示', title: mastery < 50 ? '先找出真正的 owner。' : '先追原因，再說結果。', body: mastery < 50 ? `先看 ${focus.type}：它存在於「${focus.scope}」。它保存什麼狀態？又是誰會讀取這個狀態？` : `你目前有 ${mastery}% 熟練度。現在試著說出事件前狀態、觀察變化的元件，以及 reconciliation 後的狀態。`, prompt: guide.mistakes[0] };
+  }
 
   if (action === 'simple') return {
     eyebrow: 'EXPLAIN SIMPLY',

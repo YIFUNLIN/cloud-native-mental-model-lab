@@ -16,7 +16,7 @@ afterEach(() => vi.useRealTimers());
 
 describe('interaction registry', () => {
   it('registers every reusable simulator ID', () => {
-    expect(Object.keys(interactionRegistry)).toEqual(expect.arrayContaining(['pod-lifecycle', 'deployment-scaling', 'self-healing', 'service-routing', 'scheduler-puzzle', 'taint-toleration', 'rolling-update', 'probe-simulator', 'label-selector', 'cicd-pipeline', 'load-balancer', 'resource-budget', 'affinity-placement', 'network-policy', 'rbac-authorizer', 'cluster-dns', 'job-controller', 'control-plane-diagnosis', 'etcd-recovery', 'cluster-upgrade']));
+    expect(Object.keys(interactionRegistry)).toEqual(expect.arrayContaining(['pod-lifecycle', 'deployment-scaling', 'self-healing', 'service-routing', 'scheduler-puzzle', 'taint-toleration', 'rolling-update', 'probe-simulator', 'label-selector', 'cicd-pipeline', 'load-balancer', 'resource-budget', 'affinity-placement', 'network-policy', 'rbac-authorizer', 'cluster-dns', 'job-controller', 'control-plane-diagnosis', 'etcd-recovery', 'cluster-upgrade', 'network-journey']));
   });
 });
 

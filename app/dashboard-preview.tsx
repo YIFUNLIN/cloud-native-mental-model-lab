@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { lessons } from '../content/lessons';
 import { calculateMastery, calculateOverallMastery } from '../engine/mastery/calculate-mastery';
 import { useProgress } from '../store/progress-context';
+import { LocaleToggle } from '../components/navigation/LocaleToggle';
 
 export default function DashboardPreview() {
   const { progress } = useProgress();
@@ -28,6 +29,7 @@ export default function DashboardPreview() {
           <Link className="nav-item" href="/progress"><span className="nav-glyph">◫</span>Progress</Link>
         </nav>
         <div className="sidebar-bottom">
+          <LocaleToggle />
           <div className="streak-card">
             <span className="streak-label">INTERACTIVE ACADEMY</span><strong>Cloud Native<br />Learning Tracks</strong>
             <span className="mini-progress"><i style={{ width: `${overall}%` }} /></span><small>{completedCount} of {lessons.length} concepts complete</small>
