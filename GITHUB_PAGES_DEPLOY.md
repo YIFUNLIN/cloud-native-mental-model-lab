@@ -46,6 +46,14 @@ Settings → Pages → Build and deployment → Source
 GitHub Actions
 ```
 
+第一次 push 可能會比你完成這項設定更早觸發 workflow，因此第一次 Actions 出現 `Get Pages site failed` 是可預期的。完成上述設定後，到失敗的 workflow 右上角選擇：
+
+```text
+Re-run jobs → Re-run all jobs
+```
+
+`actions/configure-pages` 的自動 `enablement` 需要額外的 Personal Access Token；本專案刻意不要求你建立或保存這種高權限 secret，因此採用 GitHub Settings 手動啟用一次的方式。
+
 ### 4. 等待部署完成
 
 打開 repository 的 **Actions** 頁面，找到：
@@ -106,6 +114,19 @@ Settings → Pages → Source → GitHub Actions
 ```
 
 設定後，在 Actions 頁面重新執行 workflow。
+
+錯誤通常會包含：
+
+```text
+Get Pages site failed
+Error: Not Found
+```
+
+這不是網站 build 失敗，而是 GitHub API 還找不到這個 repository 的 Pages site。
+
+### 出現 Node 20 deprecated 警告
+
+請先確認已 pull 最新版 workflow；目前使用 `actions/checkout@v6` 與 `actions/setup-node@v6`，Action runtime 已升級為 Node 24。網站本身仍使用 Node.js 22 進行 build，兩者用途不同，不需要加入 `ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION`。
 
 ### 網站有畫面，但 CSS 或連結出現 404
 
